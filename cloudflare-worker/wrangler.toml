@@ -1,0 +1,12 @@
+name = "ff-verifier-proxy"
+main = "worker.js"
+compatibility_date = "2026-12-01"
+
+[vars]
+# Quitar http://localhost:5500 antes de publicar en produccion.
+ALLOWED_ORIGINS = "https://nuvemgg.shop,https://www.nuvemgg.shop,http://localhost:5500"
+
+# Namespace: ff-ratelimit (solo para rate limit por IP)
+[[kv_namespaces]]
+binding = "FF_RL"
+id = "68eaeb10ada145d883c9f99cf95946cd"

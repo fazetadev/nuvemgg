@@ -1,0 +1,367 @@
+@import "tailwindcss";
+
+:root {
+  color-scheme: dark;
+  --bg-canvas: #050a14;
+  --bg-elevated: #0b1428;
+  --accent-blue: #3b82f6;
+  --accent-sky: #60a5fa;
+  --accent-cyan: #38bdf8;
+  --text-primary: #f8fafc;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  max-width: 100%;
+  overflow-x: clip;
+  background-color: var(--bg-canvas);
+  color: var(--text-primary);
+  font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Plus Jakarta Sans', system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+html {
+  scroll-padding-top: 84px;
+}
+
+h1,
+h2,
+h3,
+h4,
+.font-display {
+  font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Outfit', 'Plus Jakarta Sans', system-ui, sans-serif;
+  letter-spacing: -0.028em;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+button,
+a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible {
+  outline: 2px solid var(--accent-cyan);
+  outline-offset: 2px;
+}
+
+::selection {
+  background: rgba(56, 189, 248, 0.35);
+  color: #ffffff;
+}
+
+/* Barra superior estilo iOS frosted translucent (ligera y fluida en móvil) */
+.ios-header-glass {
+  background: rgba(6, 12, 26, 0.84);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.11);
+  box-shadow: 0 6px 20px rgba(2, 6, 18, 0.34);
+}
+
+/* Superficie Apple Liquid Glass optimizada sin doble saturación costosa */
+.liquid-glass {
+  background: linear-gradient(
+    180deg,
+    rgba(20, 34, 66, 0.84) 0%,
+    rgba(9, 17, 36, 0.92) 100%
+  );
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.18),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.04),
+    0 14px 32px rgba(2, 6, 18, 0.48);
+  contain: layout style;
+}
+
+/* Tarjeta secundaria sin backdrop-filter anidado para scroll a 60fps */
+.liquid-glass-soft {
+  background: linear-gradient(
+    180deg,
+    rgba(22, 37, 72, 0.78) 0%,
+    rgba(11, 20, 42, 0.88) 100%
+  );
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.14),
+    0 6px 16px rgba(2, 6, 18, 0.28);
+}
+
+/* Controles segmentados estilo iPhone sin desenfoque anidado */
+.ios-segmented-track {
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.32);
+}
+
+.ios-segmented-pill-active {
+  background: linear-gradient(180deg, rgba(59, 130, 246, 0.52) 0%, rgba(37, 99, 235, 0.42) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  color: #ffffff;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.32),
+    0 4px 12px rgba(2, 6, 18, 0.36);
+}
+
+/* Fuente prioritaria de emojis estilo Apple / iOS */
+.apple-emoji {
+  font-family: 'Apple Color Emoji', 'Segoe UI Emoji', 'Noto Color Emoji', sans-serif;
+  font-style: normal;
+  line-height: 1;
+  letter-spacing: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  vertical-align: middle;
+}
+
+/* Ocultar barra de scroll manteniendo deslizamiento táctil suave estilo iOS */
+.no-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  -webkit-overflow-scrolling: touch;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* Botón primario estilo iOS azul vibrante con brillo especular */
+.btn-primary-nuvem {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(180deg, #3b82f6 0%, #1d4ed8 100%);
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.34),
+    0 8px 20px rgba(37, 99, 235, 0.34);
+  transition: transform 0.15s cubic-bezier(0.22, 1, 0.36, 1), filter 0.15s ease;
+}
+
+.btn-primary-nuvem:hover:not(:disabled) {
+  filter: brightness(1.08);
+  transform: translateY(-1px);
+}
+
+.btn-primary-nuvem:active:not(:disabled) {
+  transform: scale(0.96);
+}
+
+.btn-primary-nuvem:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+/* Botón interactivo secundario estilo táctil iOS */
+.btn-interactive {
+  transition: transform 0.14s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.14s ease, border-color 0.14s ease;
+}
+.btn-interactive:hover {
+  transform: translateY(-1px);
+}
+.btn-interactive:active {
+  transform: scale(0.96);
+}
+
+/* Skeleton estático ligero */
+.skeleton-box {
+  background: rgba(59, 130, 246, 0.14);
+}
+
+/* Brillo diagonal en hover solo en dispositivos con puntero fino */
+.product-card-sheen {
+  position: relative;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .product-card-sheen::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      115deg,
+      transparent 28%,
+      rgba(255, 255, 255, 0.08) 48%,
+      rgba(56, 189, 248, 0.14) 52%,
+      transparent 72%
+    );
+    transform: translateX(-125%);
+    transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    pointer-events: none;
+  }
+
+  .product-card-sheen:hover::after {
+    transform: translateX(125%);
+  }
+}
+
+/* Escarcha invernal sutil en esquinas superiores de tarjetas de producto */
+.winter-card-frost {
+  background-image:
+    radial-gradient(40px 28px at 0% 0%, rgba(224, 242, 254, 0.12) 0%, rgba(186, 230, 253, 0.04) 55%, transparent 100%),
+    radial-gradient(40px 28px at 100% 0%, rgba(224, 242, 254, 0.12) 0%, rgba(186, 230, 253, 0.04) 55%, transparent 100%);
+}
+
+/* Destello ligero solo por opacidad para luces de cabecera y estrellas */
+@keyframes xmasBulbGlow {
+  0%, 100% {
+    opacity: 0.65;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+.xmas-bulb {
+  animation: xmasBulbGlow var(--bulb-duration, 3s) ease-in-out var(--bulb-delay, 0s) infinite;
+}
+
+@keyframes starTwinkle {
+  0%, 100% {
+    opacity: var(--star-min, 0.25);
+    transform: scale(0.92);
+  }
+  50% {
+    opacity: var(--star-max, 0.9);
+    transform: scale(1.1);
+  }
+}
+
+.xmas-star {
+  animation: starTwinkle var(--star-duration, 3.8s) ease-in-out var(--star-delay, 0s) infinite;
+  will-change: transform, opacity;
+}
+
+@keyframes ornamentSway {
+  0%, 100% {
+    transform: rotate(-2deg);
+  }
+  50% {
+    transform: rotate(2deg);
+  }
+}
+
+.xmas-ornament-sway {
+  transform-box: fill-box;
+  transform-origin: top center;
+  animation: ornamentSway var(--sway-duration, 5.5s) ease-in-out var(--sway-delay, 0s) infinite;
+}
+
+/* Animación navideña ligera de nieve (GPU translate3d sin sombras) */
+@keyframes snowfall {
+  0% {
+    transform: translate3d(0, -8vh, 0);
+    opacity: 0;
+  }
+  15% {
+    opacity: var(--snow-opacity, 0.48);
+  }
+  85% {
+    opacity: var(--snow-opacity, 0.48);
+  }
+  100% {
+    transform: translate3d(var(--snow-drift, 20px), 104vh, 0);
+    opacity: 0;
+  }
+}
+
+@keyframes snowfallSpin {
+  0% {
+    transform: translate3d(0, -8vh, 0) rotate(0deg);
+    opacity: 0;
+  }
+  15% {
+    opacity: var(--snow-opacity, 0.52);
+  }
+  85% {
+    opacity: var(--snow-opacity, 0.52);
+  }
+  100% {
+    transform: translate3d(var(--snow-drift, 24px), 104vh, 0) rotate(180deg);
+    opacity: 0;
+  }
+}
+
+.snowflake-particle {
+  position: fixed;
+  top: -12px;
+  border-radius: 9999px;
+  background: rgba(224, 242, 254, 0.92);
+  will-change: transform, opacity;
+  animation: snowfall var(--snow-duration, 15s) linear var(--snow-delay, 0s) infinite;
+}
+
+.snowflake-crystal {
+  position: fixed;
+  top: -18px;
+  color: rgba(224, 242, 254, 0.88);
+  will-change: transform, opacity;
+  animation: snowfallSpin var(--snow-duration, 18s) linear var(--snow-delay, 0s) infinite;
+}
+
+/* Scrollbar limpio */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #050a14;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(59, 130, 246, 0.34);
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(96, 165, 250, 0.52);
+}
+
+/* Animaciones suaves GPU-composited (solo transform/opacity para 60fps sin lag) */
+
+@keyframes gentleFloat {
+  0%, 100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -3.5px, 0);
+  }
+}
+
+.gentle-float {
+  animation: gentleFloat var(--float-duration, 4s) ease-in-out var(--float-delay, 0s) infinite;
+  will-change: transform;
+}
+
+/* Optimización de renderizado diferido en secciones inferiores */
+.defer-visibility {
+  content-visibility: auto;
+  contain-intrinsic-size: 1px 420px;
+}
+
+/* Respeto estricto a prefers-reduced-motion */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  .snowflake-particle,
+  .snowflake-crystal {
+    display: none !important;
+  }
+}

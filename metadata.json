@@ -1,0 +1,6 @@
+{
+  "name": "Nuvem Shop — Recargas Free Fire, Robux y Planes Social",
+  "description": "Tienda colombiana de recargas digitales: diamantes Free Fire por UID, Robux Roblox por usuario, Estrellas de Telegram, Discord y planes Netflix y CapCut. Paga con Nequi.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
